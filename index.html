@@ -93,6 +93,7 @@
   }
   .pin{
     position:absolute;transform:translate(-50%,-50%);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
     display:inline-flex;align-items:center;gap:2px;
     background:rgba(255,253,249,.95);border:1.5px solid #DFC9AC;color:#5A4634;
     border-radius:999px;padding:5px 9px;line-height:1.25;
@@ -163,6 +164,7 @@
     -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)
   }
   .tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
     padding:5px 0 4px;border-radius:12px;color:#8B7663;font-size:9.5px;font-weight:800;letter-spacing:-.04em;
     transition:background .2s,color .2s;white-space:nowrap;overflow:hidden}
   .tab .ico{font-size:17px;line-height:1.1}
@@ -173,7 +175,7 @@
   .sheet .backdrop{position:absolute;inset:0;background:rgba(58,42,30,.34);
     opacity:0;transition:opacity .26s;pointer-events:none}
   .sheet .panel{
-    position:absolute;left:0;right:0;bottom:0;max-height:86vh;
+    position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:600px;max-height:86vh;
     background:linear-gradient(180deg,#FFFDF9 0%,#FFFCF5 100%);
     border-radius:26px 26px 0 0;box-shadow:0 -14px 40px rgba(80,55,30,.24);
     transform:translateY(102%);transition:transform .3s cubic-bezier(.34,1.12,.5,1);
@@ -234,7 +236,7 @@
     <button class="pin" data-room="hq"      style="left:30%;top:25%">🎯 지휘실</button>
     <button class="pin" data-room="blog"    style="left:68%;top:21%">✍️ 블로그·체험단</button>
     <button class="pin" data-room="threads" style="left:20%;top:50%">🧵 스레드·파트너스</button>
-    <button class="pin" data-room="calendar" style="left:63%;top:47%">📅 캘린더·예약</button>
+    <button class="pin" data-room="calendar" style="left:64%;top:43%">📅 캘린더·예약</button>
     <button class="pin" data-room="goods"   style="left:42%;top:71%">📦 리뷰·디지털상품</button>
     <button class="pin" data-room="home"    style="left:84%;top:66%">🏠 자택·일상</button>
   </section>
@@ -260,8 +262,8 @@
   <p class="tiny">2026년 11월 28일 저녁 기준으로 정리한 화면이에요. 남은 날짜는 여는 날에 맞춰 다시 계산돼요.</p>
 
   <footer>
-    소소가 만든 작은 비서실<br />
-    <b>2026. 11. 28</b> 기준
+    소소가 만든 작은 비서실 · <b>2026. 11. 28</b> 기준<br />
+    아이폰 사파리에서 공유 → ‘홈 화면에 추가’ 하면 앱처럼 열려요
   </footer>
 </div>
 
@@ -536,6 +538,7 @@
       sheetBody.appendChild(list);
     });
     if (room.note) sheetBody.appendChild(el("p", "note", esc(room.note)));
+    document.body.style.overflow = "hidden";
     sheet.classList.add("open");
     sheet.setAttribute("aria-hidden", "false");
     sheetBody.scrollTop = 0;
@@ -548,6 +551,7 @@
     });
   }
   function closeSheet() {
+    document.body.style.overflow = "";
     sheet.classList.remove("open");
     sheet.setAttribute("aria-hidden", "true");
     document.querySelectorAll(".tab").forEach(function (t) { t.classList.remove("on"); });
