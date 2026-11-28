@@ -1,0 +1,15 @@
+{
+  "name": "소소 비서실 · 임이슬 님 전용",
+  "short_name": "소소 비서실",
+  "description": "임이슬 님의 블로그·체험단·스레드·디지털상품 운영 현황을 방마다 눌러 보는 대시보드",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF4EA",
+  "theme_color": "#FBF4EA",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
