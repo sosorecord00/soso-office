@@ -186,13 +186,15 @@
   .sheet.open .backdrop{opacity:1;pointer-events:auto}
   .sheet.open .panel{transform:translateY(0)}
   .grab{width:40px;height:4px;border-radius:99px;background:#E4D3BE;margin:9px auto 2px;flex:0 0 auto}
-  .sheethead{flex:0 0 auto;padding:6px 18px 12px;border-bottom:1px solid #F3E8DA;position:relative}
-  .sheethead .rico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
-    background:var(--purple-soft);font-size:19px;float:left;margin:3px 10px 6px 0}
-  .sheethead h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.03em}
-  .sheethead .rtag{font-size:11px;color:var(--ink3);font-weight:700;margin-top:2px}
-  .close{position:absolute;right:12px;top:4px;width:34px;height:34px;border-radius:50%;
-    background:#F5EADB;color:#8B7663;font-size:15px;font-weight:800;display:grid;place-items:center}
+  .sheethead{flex:0 0 auto;padding:4px 16px 13px 18px;border-bottom:1px solid #F3E8DA;
+    display:flex;align-items:center;gap:11px}
+  .sheethead .rico{flex:0 0 40px;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
+    background:var(--purple-soft);font-size:20px;line-height:1}
+  .sheethead .txt{flex:1 1 auto;min-width:0}
+  .sheethead h3{margin:0;font-size:17.5px;font-weight:800;letter-spacing:-.03em}
+  .sheethead .rtag{font-size:11px;color:var(--ink3);font-weight:700;margin-top:1px}
+  .close{flex:0 0 34px;width:34px;height:34px;border-radius:50%;
+    background:#F5EADB;color:#8B7663;font-size:14px;font-weight:800;display:grid;place-items:center}
   .sheetbody{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 16px;
     scrollbar-width:none;-ms-overflow-style:none}
   .sheetbody::-webkit-scrollbar{display:none;width:0;height:0}
@@ -284,8 +286,10 @@
     <div class="grab"></div>
     <div class="sheethead">
       <div class="rico emoji" id="sheetIcon">🎯</div>
-      <h3 id="sheetName">지휘실</h3>
-      <div class="rtag" id="sheetTag">소소의 책상</div>
+      <div class="txt">
+        <h3 id="sheetName">지휘실</h3>
+        <div class="rtag" id="sheetTag">소소의 책상</div>
+      </div>
       <button class="close" id="sheetClose" aria-label="닫기">✕</button>
     </div>
     <div class="sheetbody" id="sheetBody"></div>
