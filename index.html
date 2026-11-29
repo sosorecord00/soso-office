@@ -515,8 +515,12 @@
   var hqList = document.getElementById("hqList");
   hqItems.forEach(function (it) { hqList.appendChild(itemNode(it)); });
 
-  // 다가오는 마감: 블로그 방의 체험단 마감 중 남은 것 4건
-  var all = ROOMS.blog.sections[1].items.concat(ROOMS.blog.sections[2].items);
+  // 다가오는 마감: 블로그 방의 체험단 마감 중 남은 것 4건 (제목으로 찾아 순서 변경에 안전하게)
+  var deadlineSecs = ROOMS.blog.sections.filter(function (s) {
+    return s.title === "이번 주 마감" || s.title === "그 다음 마감";
+  });
+  var all = [];
+  deadlineSecs.forEach(function (s) { all = all.concat(s.items); });
   var notDone = all.filter(function (it) {
     var isDone = (it.tags || []).some(function (t) { return t.t === "등록 완료"; });
     return !isDone;
