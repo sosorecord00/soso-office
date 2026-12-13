@@ -253,7 +253,7 @@
     <div class="stat"><b id="statWait">–</b><span>대기 중 안건</span></div>
   </div>
 
-  <h2 class="sec"><span class="sico emoji">🎯</span>오늘의 지휘 <em id="todaySec">12/7</em></h2>
+  <h2 class="sec"><span class="sico emoji">🎯</span>오늘의 지휘 <em id="todaySec">12/14</em></h2>
   <div class="card" id="hqList"></div>
   <button class="more" data-room="hq">지휘실 전체 보기 →</button>
 
@@ -539,9 +539,10 @@
   var runList = document.getElementById("runList");
   [
     { name: "스레드 글쓰기", sub: "매일 10:00 · 18:00 (일상글 위주)", tags: [{ t: "가동 중", c: "ok" }] },
-    { name: "1월 주말 취소표 감시", sub: "30분마다 확인 · 자리 나면 바로 알림", tags: [{ t: "가동 중", c: "ok" }] },
+    { name: "1월 주말 취소표 감시", sub: "2시간마다 확인 · 자리 나면 바로 알림", tags: [{ t: "가동 중", c: "ok" }] },
     { name: "체험단 마감 전날 알림", sub: "매일 오전 9:00 · 끝난 건은 빼고", tags: [{ t: "가동 중", c: "ok" }] },
-    { name: "블로그 검색 노출 재확인", sub: "12/8 오전 10:00 · 공개 검색으로만", tags: [{ t: "가동 중", c: "ok" }] },
+    { name: "쿠팡 체험단 오픈 알림", sub: "12/22 오후 3:55 · 5분 뒤 4시 오픈", tags: [{ t: "알림", c: "plum" }] },
+    { name: "블로그 검색 노출 재확인", sub: "12/15 오전 10:00 · 공개 검색으로만", tags: [{ t: "예정", c: "plum" }] },
     { name: "생활정보 글 자동 발행", sub: "11/29 글까지 올리고 잠시 멈춤", tags: [{ t: "일시정지", c: "wait" }] },
     { name: "댓글·서이추 소통", sub: "자동 소통도 잠시 쉬는 중", tags: [{ t: "쉬는 중", c: "wait" }] }
   ].forEach(function (it) { runList.appendChild(itemNode(it)); });
@@ -549,7 +550,15 @@
   /* ============ 통계 ============ */
   var week = upcoming.filter(function (it) { return daysLeft(it.date) <= 7; }).length;
   document.getElementById("statSoon").textContent = week + "건";
-  document.getElementById("statAll").textContent = notDone.length + "건";
+  var countSecs = ROOMS.blog.sections.filter(function (s) {
+    return s.title === "이번 주 마감" || s.title === "그 다음 마감" || s.title === "확인 필요";
+  });
+  var remaining = [];
+  countSecs.forEach(function (s) { remaining = remaining.concat(s.items); });
+  var remainingLeft = remaining.filter(function (it) {
+    return !(it.tags || []).some(function (t) { return t.t === "등록 완료"; });
+  });
+  document.getElementById("statAll").textContent = remainingLeft.length + "건";
   document.getElementById("statWait").textContent = WAIT_COUNT + "개";
 
   /* ============ 방 상세 (바텀시트) ============ */
